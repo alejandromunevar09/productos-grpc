@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+*.pyo
+venv/
+env/
+.venv/
+*.db
+*.sqlite3
+.env
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Archivos generados por protoc — pueden regenerarse con generate_proto.sh
+# Opcional: comentar las siguientes líneas si quieres incluirlos en el repo
+# generated/producto_pb2.py
+# generated/producto_pb2_grpc.py

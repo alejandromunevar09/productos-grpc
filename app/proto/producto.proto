@@ -1,0 +1,61 @@
+syntax = "proto3";
+
+// Paquete lógico — evita conflictos de nombres en proyectos más grandes
+package productos;
+
+import "google/protobuf/empty.proto";
+
+// ─── Mensajes de datos ────────────────────────────────────────────────────────
+
+// Representa la entidad Producto con sus cuatro atributos de negocio.
+message Producto {
+  int32 id          = 1;
+  string nombre     = 2;
+  string descripcion = 3;
+  double precio     = 4;
+}
+
+// Mensaje de entrada para operaciones que solo requieren el ID.
+message ProductoId {
+  int32 id = 1;
+}
+
+// Mensaje de entrada para crear un producto (sin ID, lo genera la BD).
+message CreateProductoRequest {
+  string nombre      = 1;
+  string descripcion = 2;
+  double precio      = 3;
+}
+
+// Mensaje de entrada para actualizar un producto (campos opcionales).
+message UpdateProductoRequest {
+  int32  id          = 1;
+  string nombre      = 2;
+  string descripcion = 3;
+  double precio      = 4;
+}
+
+// Contenedor de lista de productos (respuesta del método List).
+message ProductoList {
+  repeated Producto items = 1;
+}
+
+// ─── Definición del servicio gRPC ─────────────────────────────────────────────
+// Cada método rpc define el contrato cliente-servidor:
+// nombre de la función, mensaje de entrada y mensaje de salida.
+service ProductoService {
+  // CREATE — crea un nuevo producto y retorna la entidad creada con su ID.
+  rpc Create (CreateProductoRequest) returns (Producto);
+
+  // READ (by ID) — busca un producto por su identificador único.
+  rpc Get (ProductoId) returns (Producto);
+
+  // READ (all) — retorna todos los productos; usa Empty como entrada vacía.
+  rpc List (google.protobuf.Empty) returns (ProductoList);
+
+  // UPDATE — actualiza un producto existente y retorna la entidad actualizada.
+  rpc Update (UpdateProductoRequest) returns (Producto);
+
+  // DELETE — elimina un producto y retorna la entidad eliminada.
+  rpc Delete (ProductoId) returns (Producto);
+}
